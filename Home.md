@@ -1,0 +1,2 @@
+# Cardinal Wiki
+This wiki has been created in the hopes that it will serve as the main source of information regarding plugin development for Cardinal, as well as the architecture and internals of the bot.
