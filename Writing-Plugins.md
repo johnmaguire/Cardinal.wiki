@@ -1,13 +1,14 @@
-Writing plugins is simple and quick! Simply create a folder in the `plugins/` directory, add an empty `__init__.py` file, and create a `plugin.py` file to contain your plugin.
+# Writing Plugins
+Writing plugins is designed to be simple and quick with Cardinal, while still providing a ton of power. To get started, simply create a sub-directory within `plugins/`, add an empty `__init__.py` file, and create a `plugin.py` file to contain your plugin.
 
 The `plugin.py` file must contain two things: a plugin object, and a function called `setup()` which creates and returns an instance of your plugin object. `setup()` may accept zero, one, or two arguments. If one argument is specified, the instance of `CardinalBot` will be passed into it, allowing you to pass it to the plugin instance. If two arguments are specified, the second argument will receive your plugin's config (this should be either `config.json` or `config.yaml` within the plugin directory.)
 
-Additionally, a `close()` function may be defined on the returned object, which will be called whenever the plugin is unloaded (this includes during reloads.)
+Additionally, a `close()` function may optionally be defined on the returned object. If it is, it will be called whenever the plugin is unloaded (including reloads.)
 
-### The simplest valid plugin
 ```python
 class HelloWorldPlugin(object):
-    pass
+    def close(self, cardinal):
+        pass
 
 def setup():
     return HelloWorldPlugin()
@@ -59,14 +60,9 @@ def setup():
     return HelloWorldPlugin()
 ```
 
-### Methods on CardinalBot
-`CardinalBot` contains a few methods that are useful for plugin developers.
 
-The first, and most important is `CardinalBot.sendMsg()`. This takes a parameter `channel` and a parameter `message` and sends the message to the specified channel. Additionally, a `length` parameter may be specified, denoting the length of the message, but this is completely unnecessary and will be taken care of for you if it's not passed in.
-
-The method `CardinalBot.disconnect()` allows you to tell Cardinal to disconnect from the network. It can accept a `message` parameter, which, if provided, will specificy a quit message.
-
-Finally, the `CardinalBot.config()` method allows you to access the config of a loaded plugin. This should not be called in the constructor of plugins, as `CardinalBot.config()` will not work until initial setup is fully completed. It can however be called within other methods of your plugins (such as when responding to a command), to view the config values of other loaded plugins. You can find an example in the `help` plugin, where we look for bot owners, specified in the `admin` plugin's config.
+#### Built-in functionality
+`cardinal.sendMsg()` is one of a few [built-in Cardinal methods](https://github.com/JohnMaguire/Cardinal/wiki/Cardinal-Methods).
 
 ### Event-based Plugins
 Cardinal also supports events as of version 2.0. Built-in are the core IRC events:
