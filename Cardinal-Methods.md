@@ -38,3 +38,42 @@ Wrapper command to quit Cardinal.
 Keyword arguments:
   message -- Message to insert into QUIT, if any.
 ```
+
+
+## Receiving the user list for a channel
+`CardinalBot.who()` allows you to request a user's channel list from the server.
+
+```
+Lists the users in a channel.
+
+Keyword arguments:
+  channel -- A channel to list users of.
+  callback -- A callback that will receive the list of users.
+```
+
+The callback should accept a single argument (the list of users.)
+
+For example, you might do something like this in order to send a list of users in a channel to the channel/PM that the list was requested in:
+
+```python
+class WhoPlugin(object):
+    def __init__(self, cardinal):
+        # Save Cardinal so we can access it from our callback
+        self.cardinal = cardinal
+
+    def who(self, cardinal, user, channel, msg):
+        who_channel = msg.split(' ')[1]
+        cardinal.who(channel, self.who_callback(channel))
+    who.commands = ['who']
+
+    def who_callback(self, channel):
+        """This is a generator method that returns a callback."""
+        def callback(who_list):
+            for user in who_list:
+                self.cardinal.sendMsg(channel, "%s!%s@%s" % (user[0], user[1], user[2]))
+
+        return callback
+
+def setup(cardinal):
+    return WhoPlugin(cardinal)
+```
