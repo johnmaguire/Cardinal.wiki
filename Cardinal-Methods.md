@@ -51,7 +51,7 @@ Keyword arguments:
   callback -- A callback that will receive the list of users.
 ```
 
-The callback should accept a single argument (the list of users.)
+The callback should accept a single argument (the list of users.) The list will contain tuples in the following order: `(nick, ident, hostname)`
 
 For example, you might do something like this in order to send a list of users in a channel to the channel/PM that the list was requested in:
 
