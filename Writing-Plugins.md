@@ -77,4 +77,4 @@ Cardinal also supports events as of version 2.0. Built-in are the core IRC event
 * `irc.kick` - 4 arguments (kicker, channel, kicked nick, message)
 * `irc.quit` - 2 arguments (quitter, message)
 
-You can read about how to register events and event callbacks here.
+You can read about how to register events and event callbacks [here](https://github.com/JohnMaguire/Cardinal/wiki/Events).
