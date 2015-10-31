@@ -1,4 +1,3 @@
-# Events
 Cardinal supports events as of version 2.0. Built-in are the following core IRC events:
 
 * `irc.invite` - 2 arguments (inviter, channel)
