@@ -16,6 +16,8 @@ def setup():
 You can use decorators to write it like this:
 
 ```python
+from cardinal.decorators import command, help
+
 class HelloWorldPlugin(object):
     @command(['hello', 'hi'])
     @help("Responds to the user with a greeting.")
