@@ -29,3 +29,7 @@ class HelloWorldPlugin(object):
 def setup():
     return HelloWorldPlugin()
 ```
+
+The `@command` decorator can accept either a list of triggers, or a single trigger as a string.
+
+The `@help` decorator accepts a single help line. Simply add multiple decorators to create multiple help lines.
