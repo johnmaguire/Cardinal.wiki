@@ -37,7 +37,9 @@ hello.help = ["Responds to the user with a greeting.",
               "Syntax: .hello [user to greet]"]
 ```
 
-Note: Square bracket notation should be used for optional parameters, while angled brackets (`<>`) should be used for required parameters.
+Setting these properties in your class definition can be a little ugly however, so a [more Pythonic option using decorators](https://github.com/JohnMaguire/Cardinal/wiki/Command-Decorators) is also provided.
+
+Note: When writing syntax for your command, square bracket notation should be used for optional parameters, while angled brackets (`<>`) should be used for required parameters.
 
 Lastly, they may contain a `regex` attribute, either as an alternative to a `command` attribute, or in addition to the `command` attribute. If the regex is detected in any received message, the command will be called.
 
