@@ -4,4 +4,5 @@
   * [[Cardinal Methods]]
   * [[Events]]
 * Usage
+  * [[Configuring logging]]
   * [[supervisord]]
