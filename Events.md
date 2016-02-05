@@ -33,6 +33,21 @@ class InviteJoinPlugin(object):
         cardinal.event_manager.remove_callback("irc.invite", self.callback_id)
 ```
 
+### Using the Event Decorator
+_New in version 2.1_: To simplify the process of registering callbacks, you can alternatively use the `@event` decorator to have Cardinal's plugin manager register the callback for you when the plugin is loaded, and remove it when your plugin is unloaded (or reloaded). Here's code from the actual `join_on_invite` plugin:
+
+```python
+from cardinal.decorators import event
+
+class InviteJoinPlugin(object):
+    @event('irc.invite')
+    def join_channel(self, cardinal, user, channel):
+        cardinal.join(channel)
+
+def setup(cardinal):
+    return InviteJoinPlugin()
+```
+
 ## Creating events
 Registering events is easy too. Simply call `EventManager.register()` (accessible from within an event handler or command method as `cardinal.event_manager.register()` with the name of your event, and the number of parameters that will be passed in when you fire the event. Preferably, your event should be prefixed with the name of your plugin, followed by a period. For example `urls.match` for a `urls` plugin that found a matching URL. For example:
 
