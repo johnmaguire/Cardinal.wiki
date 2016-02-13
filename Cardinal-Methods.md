@@ -12,6 +12,16 @@ Keyword arguments:
   length -- Length of message. Twisted will calculate if None given.
 ```
 
+### Raw messages
+`CardinalBot.send()` can be used to send a raw message to the server.
+
+```
+Send a raw message to the server.
+
+Keyword arguments:
+  message -- Message to send.
+```
+
 ## Fetching configuration
 `CardinalBot.config()` allows you to access the current state of configuration of any loaded plugin. This MUST NOT be called in the constructor of plugins, as `CardinalBot.config()` will not yet be loaded. It can however be called within other methods of your plugins (such as when responding to a command), to view the config values of other loaded plugins. You can find an example in the standard `help` plugin, where we look for bot owners specified in the `admin` plugin's config.
 
