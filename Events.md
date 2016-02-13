@@ -1,5 +1,6 @@
 Cardinal supports events as of version 2.0. Built-in are the following core IRC events:
 
+* `irc.raw` - 2 arguments (command, message) -- _Available since v2.2.0_
 * `irc.invite` - 2 arguments (inviter, channel)
 * `irc.privmsg` - 3 arguments (sender, channel, message)
 * `irc.notice` - 3 arguments (sender, channel, message)
