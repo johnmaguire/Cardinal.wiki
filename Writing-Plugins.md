@@ -15,11 +15,9 @@ def setup():
 
 ### Adding commands to a plugin
 
-Note: The default command prefix is a period (`.`). Currently the only way to change this is by modifying the `command_regex` variable in `CardinalBot.py`. Things could be a little wonky.
+_Note: The default command prefix is a period (`.`). Currently the only way to change this is by modifying the `command_regex` variable in `CardinalBot.py`. Things could be a little wonky._
 
-Plugins objects should be comprised of two different types of methods (though neither are required to exist within a plugin.) Private methods, which should be prefixed with an underscore and can only be used internally, and public methods which are typically how you will define commands.
-
-Commands are just the methods that Cardinal will route messages to when it detects that a command has been called. They should accept four arguments. The first argument passed in will be the instance of `CardinalBot`. The second is the return from a `re.match()` call, containing three groups (nick, ident, and vhost). The third argument will be the channel to respond to. This is typically the channel the message was received in. However, if the message occurred in a PM, it will hold the sender's nick. Finally, the fourth argument will be the full message received.
+Commands are just methods on your plugin object that Cardinal will route messages to when it detects a command has been called. They should accept four arguments. The first argument passed in will be the instance of `CardinalBot`. The second is the return from a `re.match()` call, containing three groups (nick, ident, and vhost). The third argument will be the channel to respond to (channel name if received in a channel, or the sender's name if received in PM). Finally, the fourth argument will be the full message received.
 
 An example of a function definition for a command is as follows:
 
@@ -27,21 +25,19 @@ An example of a function definition for a command is as follows:
 def hello(self, cardinal, user, channel, msg):
 ```
 
-### Command attributes
-
-Command methods should also contain a couple of attributes. The first is a `commands` attribute, which should be a list of commands that Cardinal should respond to. For example, if Cardinal should respond to ".hello" or "Cardinal: hello", the list should contain the term `hello`. The second is the `help` attribute. This may be either a string, or a list of strings, to be sent when the included `help` command is called, with the command function as its parameter. If the attribute is a list of strings, each string will be sent separately. It is recommended that you use a list of two strings, with one briefly describing the command, and the second providing syntax.
+To respond to a given command, simply use the `@command` decorator. Additionally, you can use the `@help` decorator to specify a response that should be given to `.help <command name>` (this feature is provided by the built-in `help` plugin).
 
 ```python
-hello.commands = ['hello', 'hi']
-hello.help = ["Responds to the user with a greeting.",
-              "Syntax: .hello [user to greet]"]
+@command(['hello', 'hi'])
+@help("Responds to the user with a greeting.")
+@help("Syntax: .hello [user to greet]")
 ```
 
-Setting these properties in your class definition can be a little ugly however, so a [more Pythonic option using decorators](https://github.com/JohnMaguire/Cardinal/wiki/Command-Decorators) is also provided.
+It's recommended that you provide two help lines: The first, a brief description of what the command does. Second, an example of the syntax. You can use `[]` to denote optional arguments, `<>` to denote required arguments, and `[var [var [..]]]` to denote lists. These rules are not enforced though, so you're free to come up with your own notation.
 
-Note: When writing syntax for your command, square bracket notation should be used for optional parameters, while angled brackets (`<>`) should be used for required parameters.
+### Responding to regular expressions
 
-Lastly, they may contain a `regex` attribute, either as an alternative to a `command` attribute, or in addition to the `command` attribute. If the regex is detected in any received message, the command will be called.
+You can set the `.regex` attribute on your command method to set an expression that will trigger it to be called.
 
 ```python
 hello.regex = r'^hello$'
@@ -50,12 +46,12 @@ hello.regex = r'^hello$'
 ### Putting it all together
 ```python
 class HelloWorldPlugin(object):
+    @commands(['hello', 'hi'])
+    @help("Responds to the user with a greeting.")
+    @help("Syntax: .hello [user to greet]")
     def hello(self, cardinal, user, channel, msg):
         nick, ident, vhost = user.group(1), user.group(2), user.group(3)
         cardinal.sendMsg(channel, "Hello %s!" % nick)
-    hello.commands = ['hello', 'hi']
-    hello.help = ["Responds to the user with a greeting.",
-                  "Syntax: .hello [user to greet]"]
 
 def setup():
     return HelloWorldPlugin()
