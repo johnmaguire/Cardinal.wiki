@@ -17,7 +17,15 @@ def setup():
 
 _Note: The default command prefix is a period (`.`). Currently the only way to change this is by modifying the `command_regex` variable in `CardinalBot.py`. Things could be a little wonky._
 
-Commands are just methods on your plugin object that Cardinal will route messages to when it detects a command has been called. They should accept four arguments. The first argument passed in will be the instance of `CardinalBot`. The second is the return from a `re.match()` call, containing three groups (nick, ident, and vhost). The third argument will be the channel to respond to (channel name if received in a channel, or the sender's name if received in PM). Finally, the fourth argument will be the full message received.
+Commands are just methods on your plugin object that Cardinal will route messages to when it detects a command has been called. They should accept four arguments.
+
+The first argument passed in will be the instance of `CardinalBot`.
+
+The second is the return from a `re.match()` call, containing three groups (nick, ident, and vhost).
+
+The third argument will be the channel to respond to (channel name if received in a channel, or the sender's name if received in PM).
+
+Finally, the fourth argument will be the full message received.
 
 An example of a function definition for a command is as follows:
 
@@ -25,7 +33,7 @@ An example of a function definition for a command is as follows:
 def hello(self, cardinal, user, channel, msg):
 ```
 
-To respond to a given command, simply use the `@command` decorator. Additionally, you can use the `@help` decorator to specify a response that should be given to `.help <command name>` (this feature is provided by the built-in `help` plugin).
+To let Cardinal know that you want to respond to a given command, simply use the `@command` decorator. Additionally, you can use the `@help` decorator to specify a response that should be given to `.help <command name>` (this feature is provided by the built-in `help` plugin).
 
 ```python
 @command(['hello', 'hi'])
@@ -33,11 +41,13 @@ To respond to a given command, simply use the `@command` decorator. Additionally
 @help("Syntax: .hello [user to greet]")
 ```
 
-It's recommended that you provide two help lines: The first, a brief description of what the command does. Second, an example of the syntax. You can use `[]` to denote optional arguments, `<>` to denote required arguments, and `[var [var [..]]]` to denote lists. These rules are not enforced though, so you're free to come up with your own notation.
+It's recommended that you provide two help lines: The first, a brief description of what the command does. Second, an example of the syntax.
+
+You can use `[]` to denote optional arguments, `<>` to denote required arguments, and `[var [var [..]]]` to denote lists. These rules are not enforced though, so you're free to come up with your own notation.
 
 ### Responding to regular expressions
 
-You can set the `.regex` attribute on your command method to set an expression that will trigger it to be called.
+You can set the `.regex` attribute on your command method to set an expression that will trigger it to be called. For example, to respond to a message containing only "hello":
 
 ```python
 hello.regex = r'^hello$'
