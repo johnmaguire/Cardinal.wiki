@@ -46,7 +46,7 @@ hello.regex = r'^hello$'
 ### Putting it all together
 ```python
 class HelloWorldPlugin(object):
-    @commands(['hello', 'hi'])
+    @command(['hello', 'hi'])
     @help("Responds to the user with a greeting.")
     @help("Syntax: .hello [user to greet]")
     def hello(self, cardinal, user, channel, msg):
