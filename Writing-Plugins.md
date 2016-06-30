@@ -36,6 +36,10 @@ def hello(self, cardinal, user, channel, msg):
 To let Cardinal know that you want to respond to a given command, simply use the `@command` decorator. Additionally, you can use the `@help` decorator to specify a response that should be given to `.help <command name>` (this feature is provided by the built-in `help` plugin).
 
 ```python
+from cardinal.decorators import command, help
+
+# ...
+
 @command(['hello', 'hi'])
 @help("Responds to the user with a greeting.")
 @help("Syntax: .hello [user to greet]")
@@ -55,6 +59,8 @@ hello.regex = r'^hello$'
 
 ### Putting it all together
 ```python
+from cardinal.decorators import command, help
+
 class HelloWorldPlugin(object):
     @command(['hello', 'hi'])
     @help("Responds to the user with a greeting.")
