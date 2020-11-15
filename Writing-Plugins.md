@@ -15,15 +15,15 @@ def setup():
 
 ### Adding commands to a plugin
 
-_Note: The default command prefix is a period (`.`). Currently the only way to change this is by modifying the `command_regex` variable in `CardinalBot.py`. Things could be a little wonky._
+_Note: Cardinal responds to commands prefixed with `.`. There is currently no way to configure this._
 
-Commands are just methods on your plugin object that Cardinal will route messages to when it detects a command has been called. They should accept four arguments.
+Commands are just methods on the plugin object which Cardinal will route messages to when it detects a command has been invoked. They should accept four arguments: `cardinal, user, channel, message`
 
 The first argument passed in will be the instance of `CardinalBot`.
 
-The second is the return from a `re.match()` call, containing three groups (nick, ident, and vhost).
+The second is a `carinal.bot.user_info` named tuple. It contains `(nick, user, hostname)`.
 
-The third argument will be the channel to respond to (channel name if received in a channel, or the sender's name if received in PM).
+The third argument will be the default channel at which to respond (i.e. the channel name if the message was received in a channel, or the sender's name if it was received in PM).
 
 Finally, the fourth argument will be the full message received.
 
@@ -51,10 +51,10 @@ You can use `[]` to denote optional arguments, `<>` to denote required arguments
 
 ### Responding to regular expressions
 
-You can set the `.regex` attribute on your command method to set an expression that will trigger it to be called. For example, to respond to a message containing only "hello":
+You can use the `@regex` decorator on your command method to set an expression that will trigger it. For example, to respond to a message containing only "hello":
 
 ```python
-hello.regex = r'^hello$'
+@regex(r'^hello$')
 ```
 
 ### Putting it all together
