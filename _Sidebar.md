@@ -1,7 +1,7 @@
 * [[Home]]
 * [[Writing Plugins]]
   * [[Cardinal Methods]]
-  * [[Events]]
+  * [[Cardinal Events]]
   * [[Database Access]]
 * Usage
   * [[Configuring logging]]
