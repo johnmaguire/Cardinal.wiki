@@ -5,4 +5,3 @@
   * [[Database Access]]
 * Usage
   * [[Configuring logging]]
-  * [[supervisord]]
