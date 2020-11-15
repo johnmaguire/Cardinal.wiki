@@ -1,5 +1,5 @@
 # Cardinal Wiki
-This wiki has been created in the hopes that it will serve as the main source of information regarding plugin development for Cardinal, as well as the architecture and internals of the bot.
+This wiki provides documentation on developing Cardinal plugins, as well as its internal architecture.
 
 ## Introduction
 Cardinal is an [IRC bot](https://en.wikipedia.org/wiki/IRC_bot) written in Python 3, utilizing the [Twisted asynchronous framework](https://twistedmatrix.com/trac/).
