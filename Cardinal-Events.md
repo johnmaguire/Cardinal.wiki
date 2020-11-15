@@ -1,4 +1,4 @@
-Cardinal supports events as of version 2.0. Built-in are the following core IRC events:
+Cardinal supports events as of version 2.0. The following core IRC events are built-in:
 
 * `irc.raw` - 2 arguments (command, message) -- _Available since v2.2.0_
 * `irc.invite` - 2 arguments (inviter, channel)
@@ -12,30 +12,9 @@ Cardinal supports events as of version 2.0. Built-in are the following core IRC 
 * `irc.quit` - 2 arguments (quitter, message)
 
 ## Consuming Events
-Except for "new nick" for the `irc.nick` event and "kicked nick" for the `irc.kick` event, the user arguments are the same as for commands: Three groups returned by `re.match` that contain a user's nick, user identity, and hostname. Also, similarly to commands, event handlers (callbacks triggered when an event fires) all must take an extra first parameter that is the instance of `CardinalBot`. An event handler for `irc.invite` looks like this:
+Use the `cardinal.decorators.event(event_name)` decorator to register an event listener. The listener will be invoked with `cardinal` as the first argument followed by the event-specific arguments.
 
-```python
-class InviteJoinPlugin(object):
-    def join_channel(self, cardinal, user, channel):
-        """Callback for irc.invite that joins a channel"""
-        cardinal.join(channel)
-```
-
-This would cause Cardinal to join the channel that she was invited to. You should register handlers for events in the `__init__` method of your plugin, and remove handlers you registered in the `close` method of your plugin (called when your plugin is closed by Cardinal.) When registering handlers, you will receive a "callback ID" back from Cardinal. You must hold onto this in order to remove the callback later. For example:
-
-```python
-class InviteJoinPlugin(object):
-    def __init__(self, cardinal):
-        """Register our callback and save the callback ID"""
-        self.callback_id = cardinal.event_manager.register_callback("irc.invite", self.join_channel)
-
-    def close(self, cardinal):
-        """When the plugin is closed, removes our callback"""
-        cardinal.event_manager.remove_callback("irc.invite", self.callback_id)
-```
-
-### Using the Event Decorator
-_New in version 2.1_: To simplify the process of registering callbacks, you can alternatively use the `@event` decorator to have Cardinal's plugin manager register the callback for you when the plugin is loaded, and remove it when your plugin is unloaded (or reloaded). Here's code from the actual `join_on_invite` plugin:
+Except for "new nick" sent by the `irc.nick` event and "kicked nick" sent by the `irc.kick` event, the user arguments are the same as for commands: A `cardinal.bot.user_info` tuple: `(nick, user, vhost)`.
 
 ```python
 from cardinal.decorators import event
@@ -63,7 +42,9 @@ class URLsPlugin(object):
         cardinal.event_manager.remove('urls.match')
 ```
 
-It is important to remove the event in the `close` method of your plugin. If you don't, and your plugin is reloaded, you will not be able to re-register the event. Once you have your event registered in your plugin. You can call `cardinal.event_manager.fire`, with the first parameter as the name of your event, and the rest of the parameters the ones you want to pass to the event handlers. You may check the boolean return value of `cardinal.plugins.EventManager.fire()` in order to find out whether an event handler did something with your event.
+It is important to remove the event in the `close` method of your plugin. If you don't, and your plugin is reloaded, you will not be able to re-register the event.
+
+Once the event is registered, you may call `cardinal.event_manager.fire(name, *params)`, passing the name of your event as the first parameter, followed by your event-specific parameters. 
 
 ### Refusing events
-If your event handler is triggered by an event, but for some reason you would like to "refuse" the event (say you are looking for a specific type of URL, and the URL that was provided did not match), you can throw a `cardinal.exceptions.EventRejectedMessage` exception, and the return value of `cardinal.plugins.EventManager.fire()` will not be set to `True`.
+`cardinal.plugins.EventManager.fire()` returns a boolean denoting whether an event listener picked up the event. Listeners which raise `cardinal.exceptions.EventRejectedMessage` will not be counted. This behavior is used by the `urls` plugin to determine whether a service-specific URL handler has picked up the message, for example.
