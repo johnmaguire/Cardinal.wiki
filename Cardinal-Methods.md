@@ -51,7 +51,7 @@ Keyword arguments:
 
 
 ## Receiving the user list for a channel
-`CardinalBot.who()` allows you to request a user's channel list from the server. This method returns a [Deferred](https://twistedmatrix.com/documents/16.2.0/core/howto/defer.html) with a result set to a list of user tuples: `[(nick, ident, hostname), ...]`
+`CardinalBot.who()` allows you to request a list of users from the server. This method returns a [Deferred](https://twistedmatrix.com/documents/16.2.0/core/howto/defer.html) with a result set to a list of user tuples: `[(nick, ident, hostname), ...]`
 
 ```
 Lists the users in a channel.
