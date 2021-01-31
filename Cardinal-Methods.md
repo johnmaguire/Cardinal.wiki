@@ -70,9 +70,9 @@ class WhoPlugin(object):
     @command('who')
     @defer.inlineCallbacks
     def who(self, cardinal, user, channel, msg):
-        who_channel = msg.split(' ')[1]
+        target = msg.split(' ')[1]
 
-        users = yield cardinal.who(channel)
+        users = yield cardinal.who(target)
         for user in users:
             cardinal.sendMsg(channel, "%s!%s@%s" % (user[0], user[1], user[2]))
 
