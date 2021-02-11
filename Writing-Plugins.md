@@ -73,8 +73,7 @@ class HelloWorldPlugin(object):
         nick, ident, vhost = user.group(1), user.group(2), user.group(3)
         cardinal.sendMsg(channel, "Hello %s!" % nick)
 
-def setup():
-    return HelloWorldPlugin()
+entrypoint = HelloWorldPlugin
 ```
 
 
