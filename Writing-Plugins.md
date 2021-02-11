@@ -1,16 +1,20 @@
-Writing plugins is designed to be simple and quick with Cardinal, while still providing a ton of power. To get started, simply create a sub-directory within `plugins/`, add an empty `__init__.py` file, and create a `plugin.py` file to contain your plugin.
+Writing plugins is designed to be simple and quick with Cardinal, while still providing a ton of power. To get started, simply create a sub-directory within `plugins/`, add an empty `__init__.py` file, and create a `plugin.py` file containing your plugin.
 
-The `plugin.py` file must contain two things: a plugin object, and a function called `setup()` which creates and returns an instance of your plugin object. `setup()` may accept zero, one, or two arguments. If one argument is specified, the instance of `CardinalBot` will be passed into it, allowing you to pass it to the plugin instance. If two arguments are specified, the second argument will receive your plugin's config (this should be either `config.json` or `config.yaml` within the plugin directory.)
+The `plugin.py` file must contain a module attribute `entrypoint` which points to your plugin's entrypoint: either a plugin class or a factory method that returns an instance of your plugin class.
 
-Additionally, a `close()` function may optionally be defined on the returned object. If it is, it will be called whenever the plugin is unloaded (including reloads.)
+The entrypoint may optionally accept two kwargs: `cardinal` and `config`. If `cardinal` is specified, the plugin will be passed the instance of `CardinalBot` - the main method of interacting with the bot. If `config` is specified, the plugin will receive its config loaded from disk (`config.json` in the plugin directory.)
+
+Additionally, a `close()` function may optionally be defined on the returned object. If it is, it will be called whenever the plugin is unloaded (including during reloads) and can optionally be passed the instance of `CardinalBot`.
 
 ```python
 class HelloWorldPlugin(object):
+    def __init__(self, cardinal, config):
+        pass
+
     def close(self, cardinal):
         pass
 
-def setup():
-    return HelloWorldPlugin()
+entrypoint = HelloWorldPlugin
 ```
 
 ### Adding commands to a plugin
