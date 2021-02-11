@@ -23,7 +23,7 @@ Keyword arguments:
 ```
 
 ## Fetching configuration
-`CardinalBot.config()` allows you to access the current state of configuration of any loaded plugin. This MUST NOT be called in the constructor of plugins, as `CardinalBot.config()` will not yet be loaded. It can however be called within other methods of your plugins (such as when responding to a command), to view the config values of other loaded plugins. You can find an example in the standard `help` plugin, where we look for bot owners specified in the `admin` plugin's config.
+`CardinalBot.config()` allows you to access the current state of configuration of any loaded plugin. DO NOT CALL THIS IN PLUGIN CONSTRUCTORS as `CardinalBot.config()` will not yet be loaded. It can however be called within other methods of your plugin (such as when responding to a command) to view the config values of other loaded plugins. You can find an example in the standard `help` plugin, where we look for bot owners specified in the `admin` plugin's config.
 
 ```
 Returns a given loaded plugin's config.
